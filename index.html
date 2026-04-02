@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChemLingo – Explore Chemistry</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#07080f;--bg2:#0d0f1c;--bg3:#111326;
+  --surface:#161929;--surface2:#1d2135;
+  --border:#ffffff12;--border2:#ffffff20;
+  --text:#f0f2ff;--text2:#8890b8;--text3:#555c84;
+  --teal:#00e5c0;--teal2:#00b899;--teal-dim:#00e5c015;
+  --purple:#a78bfa;--purple2:#7c3aed;--purple-dim:#a78bfa15;
+  --amber:#fbbf24;--amber-dim:#fbbf2415;
+  --coral:#ff6b6b;--coral-dim:#ff6b6b15;
+  --blue:#60a5fa;--blue-dim:#60a5fa15;
+  --green:#4ade80;--green-dim:#4ade8015;
+  --r:12px;--r2:20px;--r3:32px;
+}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;overflow-x:hidden;scroll-behavior:smooth}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--surface2);border-radius:3px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;height:64px;background:rgba(7,8,15,0.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{display:flex;align-items:center;gap:10px;cursor:pointer;text-decoration:none}
+.nav-brand{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;background:linear-gradient(135deg,var(--teal),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:.5rem;align-items:center}
+.nav-link{color:var(--text2);font-size:.88rem;cursor:pointer;padding:.4rem .85rem;border-radius:8px;transition:all .2s;border:none;background:none;font-family:'Space Grotesk';font-weight:500}
+.nav-link:hover{color:var(--text);background:var(--surface)}
+.nav-link.active-nav{color:var(--teal)}
+.nav-cta{background:linear-gradient(135deg,var(--teal2),var(--purple2))!important;color:white!important;border-radius:8px!important;font-weight:600!important}
+.nav-cta:hover{opacity:.85;background:linear-gradient(135deg,var(--teal2),var(--purple2))!important}
+
+/* PAGES */
+.page{display:none;padding-top:64px;min-height:100vh;animation:fadeIn .4s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* HERO */
+.hero{position:relative;min-height:calc(100vh - 64px);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:3rem 2rem}
+.hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:.18;pointer-events:none}
+.orb1{width:600px;height:600px;background:radial-gradient(circle,var(--teal),transparent);top:-150px;right:-100px}
+.orb2{width:500px;height:500px;background:radial-gradient(circle,var(--purple),transparent);bottom:-100px;left:-100px}
+.orb3{width:350px;height:350px;background:radial-gradient(circle,var(--blue),transparent);top:40%;left:40%}
+.hero-content{position:relative;z-index:1;max-width:800px;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:.45rem 1.25rem;border-radius:999px;border:1px solid rgba(0,229,192,.25);background:var(--teal-dim);color:var(--teal);font-size:.8rem;font-family:'JetBrains Mono';margin-bottom:2rem;letter-spacing:.05em}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+.hero-title{font-family:'Syne',sans-serif;font-size:clamp(2.6rem,5.5vw,4.8rem);font-weight:800;line-height:1.05;margin-bottom:1.25rem;letter-spacing:-.02em}
+.hero-title .gradient{background:linear-gradient(135deg,var(--teal) 0%,var(--purple) 60%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{color:var(--text2);font-size:1.05rem;line-height:1.75;max-width:560px;margin:0 auto 2.5rem}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:linear-gradient(135deg,var(--teal2),var(--purple2));color:white;border:none;padding:.9rem 2.2rem;border-radius:var(--r);font-family:'Space Grotesk';font-size:.95rem;font-weight:600;cursor:pointer;transition:all .25s;letter-spacing:.01em}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 35px rgba(0,229,192,.2)}
+.btn-ghost{background:var(--surface);color:var(--text);border:1px solid var(--border2);padding:.9rem 2.2rem;border-radius:var(--r);font-family:'Space Grotesk';font-size:.95rem;font-weight:500;cursor:pointer;transition:all .25s}
+.btn-ghost:hover{background:var(--surface2);border-color:rgba(255,255,255,.25)}
+.stats-row{display:flex;gap:2.5rem;justify-content:center;flex-wrap:wrap;margin-top:4rem;padding-top:2.5rem;border-top:1px solid var(--border)}
+.stat-item{text-align:center}
+.stat-num{font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;background:linear-gradient(135deg,var(--teal),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-label{font-size:.75rem;color:var(--text3);margin-top:.3rem;font-family:'JetBrains Mono';letter-spacing:.05em}
+
+/* SECTION */
+.section{padding:5rem 2.5rem;max-width:1140px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:3.5rem}
+.section-tag{display:inline-block;padding:.3rem 1rem;border-radius:999px;font-size:.75rem;font-family:'JetBrains Mono';margin-bottom:1rem;letter-spacing:.08em}
+.tag-teal{background:var(--teal-dim);color:var(--teal);border:1px solid rgba(0,229,192,.2)}
+.tag-purple{background:var(--purple-dim);color:var(--purple);border:1px solid rgba(167,139,250,.2)}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(1.9rem,3.5vw,3rem);font-weight:800;margin-bottom:.8rem;line-height:1.1;letter-spacing:-.02em}
+.section-title .gradient{background:linear-gradient(135deg,var(--teal),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.section-desc{color:var(--text2);font-size:.95rem;line-height:1.75;max-width:520px;margin:0 auto}
+
+/* MODULES */
+.modules-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.25rem}
+.module-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:1.85rem;cursor:pointer;transition:all .3s;position:relative;overflow:hidden}
+.module-card::before{content:'';position:absolute;inset:0;border-radius:var(--r2);opacity:0;transition:opacity .3s;pointer-events:none}
+.module-card:hover{transform:translateY(-5px)}
+.module-card:hover::before{opacity:1}
+.card-teal::before{background:linear-gradient(135deg,var(--teal-dim),transparent)}
+.card-teal:hover{border-color:rgba(0,229,192,.3);box-shadow:0 8px 40px rgba(0,229,192,.08)}
+.card-purple::before{background:linear-gradient(135deg,var(--purple-dim),transparent)}
+.card-purple:hover{border-color:rgba(167,139,250,.3);box-shadow:0 8px 40px rgba(167,139,250,.08)}
+.card-amber::before{background:linear-gradient(135deg,var(--amber-dim),transparent)}
+.card-amber:hover{border-color:rgba(251,191,36,.3);box-shadow:0 8px 40px rgba(251,191,36,.08)}
+.card-coral::before{background:linear-gradient(135deg,var(--coral-dim),transparent)}
+.card-coral:hover{border-color:rgba(255,107,107,.3);box-shadow:0 8px 40px rgba(255,107,107,.08)}
+.module-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1.35rem;position:relative;z-index:1}
+.icon-teal{background:var(--teal-dim);border:1px solid rgba(0,229,192,.2)}
+.icon-purple{background:var(--purple-dim);border:1px solid rgba(167,139,250,.2)}
+.icon-amber{background:var(--amber-dim);border:1px solid rgba(251,191,36,.2)}
+.icon-coral{background:var(--coral-dim);border:1px solid rgba(255,107,107,.2)}
+.module-title{font-weight:600;font-size:1.05rem;margin-bottom:.5rem;position:relative;z-index:1}
+.module-desc{color:var(--text2);font-size:.875rem;line-height:1.65;margin-bottom:1.35rem;position:relative;z-index:1}
+.module-cta{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-family:'JetBrains Mono';position:relative;z-index:1;padding:.3rem .85rem;border-radius:999px;transition:all .2s}
+.mtag-teal{background:var(--teal-dim);color:var(--teal);border:1px solid rgba(0,229,192,.2)}
+.mtag-teal:hover{background:rgba(0,229,192,.2)}
+.mtag-purple{background:var(--purple-dim);color:var(--purple);border:1px solid rgba(167,139,250,.2)}
+.mtag-amber{background:var(--amber-dim);color:var(--amber);border:1px solid rgba(251,191,36,.2)}
+.mtag-coral{background:var(--coral-dim);color:var(--coral);border:1px solid rgba(255,107,107,.2)}
+
+/* PERIODIC TABLE */
+.ptable-controls{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1.5rem;align-items:center}
+.ptable-legend{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem}
+.legend-item{display:flex;align-items:center;gap:.4rem;font-size:.72rem;font-family:'JetBrains Mono';color:var(--text3)}
+.legend-dot{width:10px;height:10px;border-radius:2px}
+.ptable-wrap{overflow-x:auto;padding:1rem 0}
+.ptable{display:grid;grid-template-columns:repeat(18,minmax(52px,1fr));gap:3px;min-width:960px}
+.element-cell{aspect-ratio:1;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;border:1px solid;position:relative;padding:2px}
+.element-cell:hover{transform:scale(1.15);z-index:10;filter:brightness(1.3)}
+.el-num{font-size:.52rem;color:var(--text3);font-family:'JetBrains Mono';line-height:1}
+.el-sym{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;line-height:1.1}
+.el-name{font-size:.42rem;color:var(--text3);text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;width:100%}
+.el-gap{background:transparent!important;border:none!important;cursor:default!important}
+.el-gap:hover{transform:none!important}
+/* Category colors */
+.cat-alkali{background:#1f0c08;border-color:#ff6b3340}.cat-alkali .el-sym{color:#ff7849}
+.cat-alkaline{background:#1f1208;border-color:#ff9f3340}.cat-alkaline .el-sym{color:#ffa94d}
+.cat-transition{background:#08101f;border-color:#60a5fa40}.cat-transition .el-sym{color:#74b4fb}
+.cat-post-transition{background:#08150f;border-color:#4ade8040}.cat-post-transition .el-sym{color:#5ae68b}
+.cat-metalloid{background:#0f0820;border-color:#a78bfa40}.cat-metalloid .el-sym{color:#b49afb}
+.cat-nonmetal{background:#081f18;border-color:#00e5c040}.cat-nonmetal .el-sym{color:#00e5c0}
+.cat-halogen{background:#1f0818;border-color:#f472b640}.cat-halogen .el-sym{color:#f584c0}
+.cat-noble{background:#160820;border-color:#c084fc40}.cat-noble .el-sym{color:#c994fd}
+.cat-lanthanide{background:#08170e;border-color:#34d39940}.cat-lanthanide .el-sym{color:#44d9a4}
+.cat-actinide{background:#1f1008;border-color:#fb923c40}.cat-actinide .el-sym{color:#fc9e52}
+.cat-unknown{background:var(--surface);border-color:var(--border)}.cat-unknown .el-sym{color:var(--text3)}
+
+/* ELEMENT MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.75);backdrop-filter:blur(12px);align-items:center;justify-content:center;padding:1.5rem}
+.modal-overlay.open{display:flex;animation:fadeIn .25s ease}
+.modal-box{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r2);padding:2.25rem;max-width:440px;width:100%;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.modal-close{position:absolute;top:1rem;right:1rem;background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text2);padding:.35rem .7rem;cursor:pointer;font-size:.9rem;transition:all .2s}
+.modal-close:hover{background:var(--surface2);color:var(--text)}
+.modal-top{display:flex;align-items:flex-end;gap:1rem;margin-bottom:.75rem}
+.modal-sym-big{font-family:'Syne',sans-serif;font-size:4.5rem;font-weight:800;line-height:1}
+.modal-right-top{display:flex;flex-direction:column;gap:.25rem}
+.modal-num-label{font-family:'JetBrains Mono';font-size:.8rem;color:var(--text3)}
+.modal-fullname{font-size:1.5rem;font-weight:600}
+.modal-cat-badge{display:inline-block;font-size:.72rem;font-family:'JetBrains Mono';padding:.25rem .8rem;border-radius:999px;margin-bottom:1.5rem;letter-spacing:.04em}
+.modal-props{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1.5rem}
+.modal-prop{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:.85rem}
+.modal-prop-label{font-size:.7rem;color:var(--text3);font-family:'JetBrains Mono';margin-bottom:.3rem;letter-spacing:.05em}
+.modal-prop-val{font-size:1rem;font-weight:600}
+.modal-desc{color:var(--text2);font-size:.875rem;line-height:1.7;padding-top:1.25rem;border-top:1px solid var(--border)}
+.modal-use{margin-top:.75rem;font-size:.82rem;color:var(--text3);font-style:italic}
+
+/* EXPERIMENTS */
+.exp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem}
+.exp-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:1.85rem;cursor:pointer;transition:all .3s}
+.exp-card:hover{border-color:var(--border2);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.exp-header{display:flex;align-items:center;gap:1rem;margin-bottom:1.25rem}
+.exp-icon{width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0}
+.exp-title{font-weight:600;font-size:1rem;margin-bottom:.3rem}
+.exp-diff{font-size:.72rem;font-family:'JetBrains Mono';padding:.2rem .65rem;border-radius:999px}
+.diff-easy{background:var(--green-dim);color:var(--green)}
+.diff-medium{background:var(--amber-dim);color:var(--amber)}
+.diff-hard{background:var(--coral-dim);color:var(--coral)}
+.exp-desc{color:var(--text2);font-size:.875rem;line-height:1.65;margin-bottom:1.25rem}
+.exp-tags-row{display:flex;flex-wrap:wrap;gap:.5rem}
+.exp-tag{font-size:.7rem;font-family:'JetBrains Mono';padding:.2rem .6rem;border-radius:999px;background:var(--bg);border:1px solid var(--border);color:var(--text3)}
+
+/* EXP MODAL */
+.exp-modal-box{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r2);padding:2.25rem;max-width:580px;width:100%;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.5);max-height:90vh;overflow-y:auto}
+.sim-area{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem;margin:1.25rem 0;min-height:180px}
+.sim-label{font-size:.75rem;font-family:'JetBrains Mono';color:var(--text3);margin-bottom:.4rem;letter-spacing:.05em}
+input[type=range]{width:100%;accent-color:var(--teal);height:5px;cursor:pointer}
+.obs-box{padding:1rem 1.25rem;border-radius:var(--r);background:rgba(0,229,192,.06);border-left:3px solid var(--teal);font-size:.85rem;color:var(--text2);line-height:1.7;margin-top:1rem}
+.obs-box strong{color:var(--teal);font-weight:500}
+
+/* QUIZ */
+.quiz-wrap{max-width:700px;margin:0 auto}
+.quiz-header{display:flex;align-items:center;gap:1.25rem;margin-bottom:2rem;padding:1.25rem;background:var(--surface);border-radius:var(--r);border:1px solid var(--border)}
+.progress-wrap{flex:1;height:6px;background:var(--bg);border-radius:999px;overflow:hidden}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--teal),var(--purple));border-radius:999px;transition:width .5s ease}
+.q-count{font-size:.82rem;font-family:'JetBrains Mono';color:var(--text3);white-space:nowrap}
+.score-pill{background:var(--teal-dim);color:var(--teal);padding:.3rem .85rem;border-radius:999px;font-size:.78rem;font-family:'JetBrains Mono';border:1px solid rgba(0,229,192,.2);white-space:nowrap}
+.quiz-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:2.25rem;margin-bottom:1.5rem}
+.q-tag{font-size:.72rem;font-family:'JetBrains Mono';color:var(--text3);letter-spacing:.08em;margin-bottom:.85rem}
+.q-text{font-size:1.15rem;font-weight:500;line-height:1.55;margin-bottom:.5rem}
+.q-hint{font-size:.82rem;color:var(--text3);font-style:italic;margin-bottom:1.75rem}
+.options{display:flex;flex-direction:column;gap:.75rem}
+.opt{background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.25rem;cursor:pointer;transition:all .25s;text-align:left;font-family:'Space Grotesk';font-size:.95rem;color:var(--text);display:flex;align-items:center;gap:.85rem}
+.opt:hover:not(.disabled){border-color:var(--border2);background:var(--surface)}
+.opt.correct{background:var(--green-dim);border-color:rgba(74,222,128,.4);color:var(--green)}
+.opt.wrong{background:var(--coral-dim);border-color:rgba(255,107,107,.4);color:var(--coral)}
+.opt.show-correct{background:var(--green-dim);border-color:rgba(74,222,128,.4);color:var(--green)}
+.opt.disabled{cursor:default;pointer-events:none}
+.opt-letter{width:30px;height:30px;border-radius:50%;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:.78rem;font-family:'JetBrains Mono';flex-shrink:0;background:var(--surface)}
+.feedback{padding:1rem 1.25rem;border-radius:var(--r);font-size:.875rem;line-height:1.65;margin-top:1rem}
+.fb-correct{background:var(--green-dim);border:1px solid rgba(74,222,128,.3);color:var(--green)}
+.fb-wrong{background:var(--coral-dim);border:1px solid rgba(255,107,107,.3);color:var(--coral)}
+.quiz-nav{display:flex;justify-content:flex-end}
+.btn-next{background:linear-gradient(135deg,var(--teal2),var(--purple2));color:white;border:none;padding:.75rem 1.85rem;border-radius:var(--r);font-family:'Space Grotesk';font-size:.93rem;font-weight:600;cursor:pointer;transition:all .2s;letter-spacing:.01em}
+.btn-next:hover{opacity:.85;transform:translateY(-1px)}
+.result-card{text-align:center;padding:3.5rem 2rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--r2)}
+.result-pct{font-family:'Syne',sans-serif;font-size:5rem;font-weight:800;background:linear-gradient(135deg,var(--teal),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.result-label{color:var(--text2);font-size:1rem;margin:.5rem 0 .25rem}
+.result-grade{font-size:1.85rem;font-weight:700;margin-bottom:2rem}
+.result-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+
+/* PROGRESS */
+.prog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:2.5rem}
+.prog-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:1.5rem}
+.prog-label{font-size:.75rem;font-family:'JetBrains Mono';color:var(--text3);margin-bottom:.5rem;letter-spacing:.05em}
+.prog-val{font-family:'Syne',sans-serif;font-size:2.4rem;font-weight:800;line-height:1}
+.prog-sub{font-size:.8rem;color:var(--text3);margin-top:.35rem}
+.badges-section{margin-bottom:2.5rem}
+.badges-title{font-size:1rem;font-weight:600;color:var(--text2);margin-bottom:1rem}
+.badges-grid{display:flex;flex-wrap:wrap;gap:.75rem}
+.badge-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:.85rem 1.1rem;display:flex;align-items:center;gap:.85rem;transition:all .2s}
+.badge-item.earned{border-color:rgba(0,229,192,.3);background:rgba(0,229,192,.06)}
+.badge-icon{font-size:1.5rem;filter:grayscale(1);transition:filter .2s}
+.badge-item.earned .badge-icon{filter:none}
+.badge-name{font-size:.85rem;font-weight:500}
+.badge-desc{font-size:.72rem;color:var(--text3)}
+.mastery-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:1.75rem}
+.mastery-title{font-size:1rem;font-weight:600;margin-bottom:1.5rem}
+.topic-row{display:flex;align-items:center;gap:1rem;margin-bottom:1.1rem}
+.topic-name{font-size:.875rem;color:var(--text2);min-width:170px}
+.topic-bar-bg{flex:1;height:8px;background:var(--bg);border-radius:999px;overflow:hidden}
+.topic-bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--teal),var(--purple));transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+.topic-pct{font-size:.78rem;font-family:'JetBrains Mono';color:var(--text3);min-width:34px;text-align:right}
+
+/* CTA */
+.cta-section{background:linear-gradient(135deg,var(--surface),var(--surface2));border:1px solid var(--border2);border-radius:var(--r2);padding:3.5rem 2rem;text-align:center;margin:2rem 0 5rem}
+.cta-title{font-family:'Syne',sans-serif;font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;margin-bottom:.85rem;line-height:1.15}
+.cta-sub{color:var(--text2);font-size:.95rem;max-width:500px;margin:0 auto 2rem;line-height:1.75}
+
+/* ATOM ANIMATION */
+.atom-hero{position:relative;width:130px;height:130px;margin:0 auto 2.5rem}
+.nucleus{width:22px;height:22px;border-radius:50%;background:var(--teal);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);box-shadow:0 0 20px rgba(0,229,192,.5)}
+.orbit{position:absolute;top:50%;left:50%;border-radius:50%;transform:translate(-50%,-50%)}
+.orbit1{width:86px;height:86px;border:1px solid rgba(0,229,192,.3);animation:spinA 3s linear infinite}
+.orbit2{width:118px;height:118px;border:1px solid rgba(167,139,250,.3);animation:spinB 5s linear infinite}
+.electron{width:9px;height:9px;border-radius:50%;position:absolute;top:-4.5px;left:50%;transform:translateX(-50%)}
+.e-teal{background:var(--teal);box-shadow:0 0 8px var(--teal)}
+.e-purple{background:var(--purple);box-shadow:0 0 8px var(--purple)}
+@keyframes spinA{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes spinB{to{transform:translate(-50%,-50%) rotate(-360deg)}}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:2rem 2.5rem;text-align:center;color:var(--text3);font-size:.8rem;font-family:'JetBrains Mono'}
+footer .brand{background:linear-gradient(135deg,var(--teal),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:700}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">
+    <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+      <circle cx="16" cy="16" r="3.5" fill="#00e5c0"/>
+      <ellipse cx="16" cy="16" rx="13" ry="5" stroke="#00e5c0" stroke-width="1.2" stroke-opacity=".55" fill="none" transform="rotate(30 16 16)"/>
+      <ellipse cx="16" cy="16" rx="13" ry="5" stroke="#a78bfa" stroke-width="1.2" stroke-opacity=".55" fill="none" transform="rotate(-30 16 16)"/>
+      <ellipse cx="16" cy="16" rx="13" ry="5" stroke="#60a5fa" stroke-width="1" stroke-opacity=".35" fill="none"/>
+    </svg>
+    <span class="nav-brand">ChemLingo</span>
+  </div>
+  <div class="nav-links">
+    <button class="nav-link" onclick="showPage('periodic')">Periodic Table</button>
+    <button class="nav-link" onclick="showPage('experiments')">Experiments</button>
+    <button class="nav-link" onclick="showPage('quiz')">Quiz</button>
+    <button class="nav-link" onclick="showPage('progress')">Progress</button>
+    <button class="nav-link nav-cta" onclick="showPage('quiz')">Start Learning →</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-bg">
+      <div class="hero-orb orb1"></div>
+      <div class="hero-orb orb2"></div>
+      <div class="hero-orb orb3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge"><div class="badge-dot"></div>ChemLingo · Learn Chemistry Interactively</div>
+      <h1 class="hero-title">Explore the <span class="gradient">Building Blocks</span> of Matter</h1>
+      <p class="hero-sub">ChemLingo makes learning chemistry intuitive and fun. Dive into interactive modules, build atoms from scratch, and conduct virtual experiments.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('periodic')">🔬 Start Exploring</button>
+        <button class="btn-ghost" onclick="showPage('quiz')">✏️ Take a Quiz</button>
+      </div>
+      <div class="stats-row">
+        <div class="stat-item"><div class="stat-num">118</div><div class="stat-label">Elements to Discover</div></div>
+        <div class="stat-item"><div class="stat-num">50+</div><div class="stat-label">Interactive Experiments</div></div>
+        <div class="stat-item"><div class="stat-num">100+</div><div class="stat-label">Real-world Applications</div></div>
+        <div class="stat-item"><div class="stat-num">∞</div><div class="stat-label">Learning Adventures</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-tag tag-teal">// explore chemistry everywhere</div>
+      <h2 class="section-title">From Atoms to <span class="gradient">Amazing Reactions</span></h2>
+      <p class="section-desc">From the simplest atoms to complex molecules, chemistry creates wonders all around us.</p>
+    </div>
+    <div class="modules-grid">
+      <div class="module-card card-teal" onclick="showPage('periodic')">
+        <div class="module-icon icon-teal">⚛️</div>
+        <div class="module-title">Interactive Periodic Table</div>
+        <div class="module-desc">Explore all 118 elements with detailed atomic data, electron configurations, and real-world uses. Click any element to learn more.</div>
+        <span class="module-cta mtag-teal">→ Explore Now</span>
+      </div>
+      <div class="module-card card-amber" onclick="showPage('experiments')">
+        <div class="module-icon icon-amber">🧪</div>
+        <div class="module-title">Kitchen Chemistry Lab</div>
+        <div class="module-desc">Discover the science in everyday cooking — from the Maillard reaction to acid-base indicators in your refrigerator.</div>
+        <span class="module-cta mtag-amber">→ Explore Now</span>
+      </div>
+      <div class="module-card card-purple" onclick="showPage('experiments')">
+        <div class="module-icon icon-purple">🔬</div>
+        <div class="module-title">Chemical Bonding Lab</div>
+        <div class="module-desc">Visualize ionic, covalent, and metallic bonds. See how electrons are shared and transferred between atoms.</div>
+        <span class="module-cta mtag-purple">→ Explore Now</span>
+      </div>
+      <div class="module-card card-coral" onclick="showPage('quiz')">
+        <div class="module-icon icon-coral">🧩</div>
+        <div class="module-title">Chemistry Mysteries</div>
+        <div class="module-desc">Solve real-world chemistry puzzles. Apply your knowledge to crack challenging real-world scenarios.</div>
+        <span class="module-cta mtag-coral">→ Explore Now</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="cta-section">
+      <div class="atom-hero">
+        <div class="nucleus"></div>
+        <div class="orbit orbit1"><div class="electron e-teal"></div></div>
+        <div class="orbit orbit2"><div class="electron e-purple"></div></div>
+      </div>
+      <h2 class="cta-title">Ready to Unlock Nature's <span class="gradient">Chemical Secrets?</span></h2>
+      <p class="cta-sub">Join students worldwide in discovering how chemistry shapes our world — from the food you eat to the stars in the sky.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+        <button class="btn-primary" onclick="showPage('progress')">📊 Track Your Progress</button>
+        <button class="btn-ghost" onclick="showPage('experiments')">🔭 Join the Community</button>
+      </div>
+    </div>
+  </div>
+  <footer>Built with ❤️ for curious minds · <span class="brand">ChemLingo</span> · Making chemistry click for everyone.</footer>
+</div>
+
+<!-- PERIODIC TABLE -->
+<div class="page" id="page-periodic">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-tag tag-teal">// 118 elements</div>
+      <h2 class="section-title">Interactive <span class="gradient">Periodic Table</span></h2>
+      <p class="section-desc">Click any element card to explore its atomic properties, uses, and fun facts.</p>
+    </div>
+    <div class="ptable-legend" id="ptable-legend"></div>
+    <div class="ptable-wrap"><div class="ptable" id="periodic-table"></div></div>
+  </div>
+</div>
+
+<!-- EXPERIMENTS -->
+<div class="page" id="page-experiments">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-tag tag-purple">// virtual lab</div>
+      <h2 class="section-title">Interactive <span class="gradient">Experiments</span></h2>
+      <p class="section-desc">Conduct safe virtual experiments. Adjust variables and observe real chemical phenomena in real time.</p>
+    </div>
+    <div class="exp-grid" id="exp-grid"></div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div class="page" id="page-quiz">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-tag tag-teal">// test yourself</div>
+      <h2 class="section-title">Chemistry <span class="gradient">Quiz</span></h2>
+      <p class="section-desc">Challenge your chemistry knowledge with adaptive questions across all topics.</p>
+    </div>
+    <div class="quiz-wrap" id="quiz-root"></div>
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div class="page" id="page-progress">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-tag tag-purple">// your journey</div>
+      <h2 class="section-title">Learning <span class="gradient">Progress</span></h2>
+      <p class="section-desc">Track your mastery across chemistry topics and earn badges as you level up.</p>
+    </div>
+    <div class="prog-grid">
+      <div class="prog-card"><div class="prog-label">QUIZ SCORE (AVG)</div><div class="prog-val" style="color:var(--teal)">82%</div><div class="prog-sub">↑ 5% from last week</div></div>
+      <div class="prog-card"><div class="prog-label">ELEMENTS EXPLORED</div><div class="prog-val" style="color:var(--purple)">34</div><div class="prog-sub">of 118 total</div></div>
+      <div class="prog-card"><div class="prog-label">EXPERIMENTS DONE</div><div class="prog-val" style="color:var(--amber)">12</div><div class="prog-sub">3 this week</div></div>
+      <div class="prog-card"><div class="prog-label">STUDY STREAK</div><div class="prog-val" style="color:var(--coral)">7 days</div><div class="prog-sub">Keep it up! 🔥</div></div>
+    </div>
+    <div class="badges-section">
+      <div class="badges-title">Earned Badges</div>
+      <div class="badges-grid" id="badges-grid"></div>
+    </div>
+    <div class="mastery-card">
+      <div class="mastery-title">Topic Mastery</div>
+      <div id="topic-bars"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ELEMENT MODAL -->
+<div class="modal-overlay" id="el-modal" onclick="if(event.target===this)closeElModal()">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeElModal()">✕</button>
+    <div class="modal-top">
+      <div class="modal-sym-big" id="m-sym">H</div>
+      <div class="modal-right-top">
+        <div class="modal-num-label" id="m-num">#1</div>
+        <div class="modal-fullname" id="m-name">Hydrogen</div>
+      </div>
+    </div>
+    <div class="modal-cat-badge" id="m-cat">nonmetal</div>
+    <div class="modal-props">
+      <div class="modal-prop"><div class="modal-prop-label">ATOMIC MASS</div><div class="modal-prop-val" id="m-mass">1.008 u</div></div>
+      <div class="modal-prop"><div class="modal-prop-label">ELECTRONS</div><div class="modal-prop-val" id="m-electrons">1</div></div>
+      <div class="modal-prop"><div class="modal-prop-label">PERIOD</div><div class="modal-prop-val" id="m-period">1</div></div>
+      <div class="modal-prop"><div class="modal-prop-label">GROUP</div><div class="modal-prop-val" id="m-group">1</div></div>
+    </div>
+    <div class="modal-desc" id="m-desc">The lightest and most abundant element in the universe.</div>
+    <div class="modal-use" id="m-use"></div>
+  </div>
+</div>
+
+<!-- EXPERIMENT MODAL -->
+<div class="modal-overlay" id="exp-modal" onclick="if(event.target===this)closeExpModal()">
+  <div class="exp-modal-box" id="exp-modal-inner"></div>
+</div>
+
+<script>
+// ===================== DATA =====================
+const ELEMENTS = [
+  // Period 1
+  {n:1,sym:'H',name:'Hydrogen',cat:'nonmetal',mass:'1.008',p:1,g:1,col:1,row:1,desc:'The lightest and most abundant element in the universe. Stars are mostly hydrogen. It forms water (H₂O) and all organic compounds.',use:'Rocket fuel, hydrogen fuel cells, hydrogenation of fats, ammonia synthesis.'},
+  {n:2,sym:'He',name:'Helium',cat:'noble',mass:'4.003',p:1,g:18,col:18,row:1,desc:'Second most abundant element in the universe. Completely inert and non-toxic. The only element that remains liquid near absolute zero.',use:'MRI scanners, party balloons, cryogenic cooling, deep-sea diving mixtures.'},
+  // Period 2
+  {n:3,sym:'Li',name:'Lithium',cat:'alkali',mass:'6.941',p:2,g:1,col:1,row:2,desc:'Lightest of all metals, soft enough to cut with a knife. Reacts vigorously with water releasing hydrogen gas.',use:'Lithium-ion batteries, bipolar disorder medication, heat-resistant glass, alloys.'},
+  {n:4,sym:'Be',name:'Beryllium',cat:'alkaline',mass:'9.012',p:2,g:2,col:2,row:2,desc:'Extremely hard, lightweight metal with one of the highest melting points among light metals. Carcinogenic dust — toxic if inhaled.',use:'Aerospace frames, X-ray windows, nuclear reactor moderators, springs.'},
+  {n:5,sym:'B',name:'Boron',cat:'metalloid',mass:'10.81',p:2,g:13,col:13,row:2,desc:'Metalloid never found free in nature. Forms unique boranes and borate minerals. Essential micronutrient for plants.',use:'Borosilicate glass (Pyrex), antiseptics, semiconductors, neutron absorbers in reactors.'},
+  {n:6,sym:'C',name:'Carbon',cat:'nonmetal',mass:'12.011',p:2,g:14,col:14,row:2,desc:'Basis of all known life. Forms more compounds than any other element. Allotropes include diamond, graphite, graphene, and fullerenes.',use:'Steel, plastics, fuels, diamonds, graphene electronics, all living organisms.'},
+  {n:7,sym:'N',name:'Nitrogen',cat:'nonmetal',mass:'14.007',p:2,g:15,col:15,row:2,desc:'Makes up 78% of Earth\'s atmosphere. The triple bond in N₂ makes it very unreactive. Essential component of all amino acids and DNA.',use:'Fertilizers, explosives (TNT, dynamite), liquid nitrogen cooling, food preservation.'},
+  {n:8,sym:'O',name:'Oxygen',cat:'nonmetal',mass:'15.999',p:2,g:16,col:16,row:2,desc:'Most abundant element in Earth\'s crust (46% by mass). Highly reactive, supports combustion. Essential for aerobic respiration.',use:'Breathing, steelmaking, water treatment, rocket propellant, welding.'},
+  {n:9,sym:'F',name:'Fluorine',cat:'halogen',mass:'18.998',p:2,g:17,col:17,row:2,desc:'Most electronegative and chemically reactive of all elements. Fluorine corrodes glass and almost every other material it contacts.',use:'Toothpaste, Teflon non-stick coatings, refrigerants, uranium enrichment.'},
+  {n:10,sym:'Ne',name:'Neon',cat:'noble',mass:'20.180',p:2,g:18,col:18,row:2,desc:'Colorless inert noble gas that produces a distinctive red-orange glow in discharge tubes. Obtained by distillation of liquid air.',use:'Neon signs, lasers, cryogenic refrigerants, plasma displays, high-voltage indicators.'},
+  // Period 3
+  {n:11,sym:'Na',name:'Sodium',cat:'alkali',mass:'22.990',p:3,g:1,col:1,row:3,desc:'Soft silvery metal, violently reactive with water releasing hydrogen. As Na⁺ ion, vital for nerve impulses and fluid balance in cells.',use:'Table salt (NaCl), soap manufacturing, glass, sodium-vapor streetlights.'},
+  {n:12,sym:'Mg',name:'Magnesium',cat:'alkaline',mass:'24.305',p:3,g:2,col:2,row:3,desc:'Burns with a brilliant white flame. Central metal ion in chlorophyll — essential for photosynthesis. Fourth most abundant element in Earth.',use:'Lightweight alloys for aircraft and cars, fireworks, flares, antacids.'},
+  {n:13,sym:'Al',name:'Aluminum',cat:'post-transition',mass:'26.982',p:3,g:13,col:13,row:3,desc:'Most abundant metal in Earth\'s crust. Lightweight, strong, and naturally corrosion-resistant due to its oxide layer.',use:'Aircraft, beverage cans, foil, construction, electrical power transmission lines.'},
+  {n:14,sym:'Si',name:'Silicon',cat:'metalloid',mass:'28.085',p:3,g:14,col:14,row:3,desc:'Second most abundant element in Earth\'s crust. Semiconductor that underpins modern electronics. Forms a stable oxide (SiO₂ — quartz).',use:'Computer chips, solar panels, glass, concrete, silicone rubber, optics.'},
+  {n:15,sym:'P',name:'Phosphorus',cat:'nonmetal',mass:'30.974',p:3,g:15,col:15,row:3,desc:'Essential for DNA, RNA, and ATP (the cell\'s energy currency). White phosphorus ignites spontaneously in air (chemiluminescence).',use:'Fertilizers, matches, detergents, flame retardants, bones and teeth.'},
+  {n:16,sym:'S',name:'Sulfur',cat:'nonmetal',mass:'32.06',p:3,g:16,col:16,row:3,desc:'Bright yellow solid with a distinctive smell when burned (SO₂). Found near volcanic vents. Forms many important compounds.',use:'Sulfuric acid (most-produced industrial chemical), rubber vulcanization, gunpowder.'},
+  {n:17,sym:'Cl',name:'Chlorine',cat:'halogen',mass:'35.45',p:3,g:17,col:17,row:3,desc:'Yellow-green toxic gas used as a chemical weapon in WWI. Forms salts with most metals. Powerful disinfectant.',use:'Water purification, PVC plastic, bleach, disinfectants, pharmaceuticals.'},
+  {n:18,sym:'Ar',name:'Argon',cat:'noble',mass:'39.948',p:3,g:18,col:18,row:3,desc:'Third most abundant gas in Earth\'s atmosphere (0.93%). Completely inert. Name from Greek "argos" meaning idle.',use:'Welding shield gas, incandescent and fluorescent bulbs, wine preservation, scuba.'},
+  // Period 4
+  {n:19,sym:'K',name:'Potassium',cat:'alkali',mass:'39.098',p:4,g:1,col:1,row:4,desc:'Essential electrolyte critical for heart rhythm and muscle contraction. Reacts explosively with water. Symbol from Latin "Kalium."',use:'Fertilizers, gunpowder, glass making, essential for all living cells.'},
+  {n:20,sym:'Ca',name:'Calcium',cat:'alkaline',mass:'40.078',p:4,g:2,col:2,row:4,desc:'Most abundant metal in the human body. Essential for bones, teeth, blood clotting, and nerve function.',use:'Cement, plaster, antacids, dietary supplements, calcium channels in cells.'},
+  {n:21,sym:'Sc',name:'Scandium',cat:'transition',mass:'44.956',p:4,g:3,col:3,row:4,desc:'Soft, silvery-white metal. Rare but widely distributed in trace amounts. Resembles yttrium and rare earth elements.',use:'Aerospace alloys with aluminum, high-intensity metal-halide lamps, sporting equipment.'},
+  {n:22,sym:'Ti',name:'Titanium',cat:'transition',mass:'47.867',p:4,g:4,col:4,row:4,desc:'Strong, lightweight, corrosion-resistant metal. As strong as steel but 45% lighter. Biocompatible with human tissue.',use:'Aircraft, spacecraft, medical implants, bicycle frames, white pigment (TiO₂).'},
+  {n:23,sym:'V',name:'Vanadium',cat:'transition',mass:'50.942',p:4,g:5,col:5,row:4,desc:'Hard, silvery-grey metal. Resists corrosion. Essential trace element in some organisms. Often used as an alloying element.',use:'High-strength steel alloys, vanadium redox batteries, catalysts for sulfuric acid.'},
+  {n:24,sym:'Cr',name:'Chromium',cat:'transition',mass:'51.996',p:4,g:6,col:6,row:4,desc:'Hard, lustrous metal that takes a brilliant mirror-like polish. Chromium compounds produce vivid colors (rubies are Cr-doped Al₂O₃).',use:'Stainless steel, chrome plating, pigments, leather tanning, catalysts.'},
+  {n:25,sym:'Mn',name:'Manganese',cat:'transition',mass:'54.938',p:4,g:7,col:7,row:4,desc:'Brittle grey metal important in steelmaking. Essential trace mineral in humans — involved in bone formation and enzyme function.',use:'Steel production, dry cell batteries, pigments, fertilizers, water purification.'},
+  {n:26,sym:'Fe',name:'Iron',cat:'transition',mass:'55.845',p:4,g:8,col:8,row:4,desc:'Most used structural metal. Found in hemoglobin carrying oxygen in blood. Earth\'s core is mostly iron. Rusts in moist air (Fe₂O₃).',use:'Steel structures, engines, bridges, magnets, hemoglobin in blood.'},
+  {n:27,sym:'Co',name:'Cobalt',cat:'transition',mass:'58.933',p:4,g:9,col:9,row:4,desc:'Hard, lustrous blue-grey metal. Ferromagnetic. Central atom in Vitamin B₁₂. Name from German "Kobold" (goblin) — miners blamed it for arsenic contamination.',use:'Lithium-ion battery cathodes, superalloys for jet engines, blue pigments, magnets.'},
+  {n:28,sym:'Ni',name:'Nickel',cat:'transition',mass:'58.693',p:4,g:10,col:10,row:4,desc:'Magnetic, corrosion-resistant metal. Found in many meteorites. Has been used since ancient times in coins.',use:'Stainless steel, rechargeable batteries, coins, electroplating, magnets.'},
+  {n:29,sym:'Cu',name:'Copper',cat:'transition',mass:'63.546',p:4,g:11,col:11,row:4,desc:'One of the first metals used by humans (the Copper Age). Excellent conductor of electricity and heat. Turns green when oxidized (patina).',use:'Electrical wiring, plumbing, coins, alloys (bronze, brass), antimicrobial surfaces.'},
+  {n:30,sym:'Zn',name:'Zinc',cat:'transition',mass:'65.38',p:4,g:12,col:12,row:4,desc:'Bluish-white metal. Fifth most common metal in use. Essential trace element for over 300 enzymes in the human body.',use:'Galvanizing steel, batteries, alloys (brass), sunscreen, dietary supplements.'},
+  {n:31,sym:'Ga',name:'Gallium',cat:'post-transition',mass:'69.723',p:4,g:13,col:13,row:4,desc:'Soft silvery metal that melts just above room temperature (29.76°C). Expands on solidification like water. Non-toxic.',use:'Semiconductors (GaAs, GaN), LEDs, solar cells, thermometers, pharmaceuticals.'},
+  {n:32,sym:'Ge',name:'Germanium',cat:'metalloid',mass:'72.630',p:4,g:14,col:14,row:4,desc:'Brittle semiconductor metalloid. Mendeleev predicted its existence as "eka-silicon" before its discovery in 1886.',use:'Fiber optics, infrared optics, transistors (early), solar cells, PET bottles catalyst.'},
+  {n:33,sym:'As',name:'Arsenic',cat:'metalloid',mass:'74.922',p:4,g:15,col:15,row:4,desc:'Highly toxic metalloid. Famous as a poison through history. Naturally found in groundwater in many regions.',use:'Semiconductors (GaAs), wood preservatives (historical), pesticides, alloys.'},
+  {n:34,sym:'Se',name:'Selenium',cat:'nonmetal',mass:'78.971',p:4,g:16,col:16,row:4,desc:'Essential trace element with antioxidant properties. Behaves similarly to sulfur. Its electrical conductivity increases dramatically in light.',use:'Solar cells, photocopiers, anti-dandruff shampoos, dietary supplements, glass.'},
+  {n:35,sym:'Br',name:'Bromine',cat:'halogen',mass:'79.904',p:4,g:17,col:17,row:4,desc:'One of only two elements liquid at room temperature (the other is mercury). Red-brown, toxic, and corrosive vapor.',use:'Flame retardants, photography chemicals, water purification, sedatives.'},
+  {n:36,sym:'Kr',name:'Krypton',cat:'noble',mass:'83.798',p:4,g:18,col:18,row:4,desc:'Dense noble gas that glows white/greenish in discharge tubes. Name from Greek "kryptos" meaning hidden.',use:'High-power photography flashes, window insulation, lasers, ion thrusters.'},
+  // Period 5
+  {n:37,sym:'Rb',name:'Rubidium',cat:'alkali',mass:'85.468',p:5,g:1,col:1,row:5,desc:'Soft, silvery-white highly reactive metal. Ignites spontaneously in air. Used in atomic clocks due to precise oscillation frequency.',use:'Atomic clocks, photoelectric cells, research, specialty glass, fireworks (purple).'},
+  {n:38,sym:'Sr',name:'Strontium',cat:'alkaline',mass:'87.62',p:5,g:2,col:2,row:5,desc:'Soft silvery-white metal. Burns with a bright crimson flame. Strontium-90 is a dangerous radioactive isotope from nuclear fallout.',use:'Fireworks and flares (red color), ferrite magnets, toothpaste for sensitivity.'},
+  {n:39,sym:'Y',name:'Yttrium',cat:'transition',mass:'88.906',p:5,g:3,col:3,row:5,desc:'Silvery-white metal, stable in air. Named after Ytterby, a village in Sweden. Often classified with rare earth elements.',use:'Yttrium aluminum garnet (YAG) lasers, LED phosphors, superconductors, cancer treatment.'},
+  {n:40,sym:'Zr',name:'Zirconium',cat:'transition',mass:'91.224',p:5,g:4,col:4,row:5,desc:'Lustrous, grey-white metal highly resistant to corrosion. Nearly transparent to neutrons — ideal for nuclear reactors.',use:'Nuclear fuel rod cladding, cubic zirconia gemstones, refractory materials, hip implants.'},
+  {n:41,sym:'Nb',name:'Niobium',cat:'transition',mass:'92.906',p:5,g:5,col:5,row:5,desc:'Soft, grey, ductile metal. Becomes superconducting at low temperatures. Named after Niobe, daughter of Tantalus in Greek mythology.',use:'High-strength steel alloys, superconducting magnets (MRI), jewelry, jet engine parts.'},
+  {n:42,sym:'Mo',name:'Molybdenum',cat:'transition',mass:'95.95',p:5,g:6,col:6,row:5,desc:'Hard silvery metal with a very high melting point (2623°C). Essential micronutrient for nitrogen fixation in bacteria.',use:'High-strength steel alloys, lubricants (MoS₂), catalysts, missile parts.'},
+  {n:43,sym:'Tc',name:'Technetium',cat:'transition',mass:'(98)',p:5,g:7,col:7,row:5,desc:'First artificially produced element (1937). All isotopes are radioactive. No stable isotopes exist in nature.',use:'Nuclear medicine (Tc-99m is the most used medical radioisotope for diagnostic scans).'},
+  {n:44,sym:'Ru',name:'Ruthenium',cat:'transition',mass:'101.07',p:5,g:8,col:8,row:5,desc:'Hard, white, rare platinum-group metal. Highly resistant to corrosion. Discovered in 1844; named after Ruthenia (Russia).',use:'Hardening agent for platinum/palladium alloys, electrical contacts, catalysts, solar cells.'},
+  {n:45,sym:'Rh',name:'Rhodium',cat:'transition',mass:'102.91',p:5,g:9,col:9,row:5,desc:'Silvery-white, hard, and chemically inert platinum-group metal. One of the rarest and most expensive metals on Earth.',use:'Catalytic converters, jewelry (rhodium plating), thermocouple alloys, optical instruments.'},
+  {n:46,sym:'Pd',name:'Palladium',cat:'transition',mass:'106.42',p:5,g:10,col:10,row:5,desc:'Silvery-white precious metal. Remarkable ability to absorb hydrogen — up to 900 times its own volume. Used in catalysis.',use:'Catalytic converters, electronics, jewelry (white gold), hydrogen purification.'},
+  {n:47,sym:'Ag',name:'Silver',cat:'transition',mass:'107.87',p:5,g:11,col:11,row:5,desc:'Best electrical and thermal conductor of all metals. Has powerful natural antimicrobial properties. Most reflective metal.',use:'Electronics, jewelry, mirrors, photography, antimicrobial wound dressings.'},
+  {n:48,sym:'Cd',name:'Cadmium',cat:'transition',mass:'112.41',p:5,g:12,col:12,row:5,desc:'Soft, bluish-white metal. Highly toxic causing kidney damage. Found as an impurity in zinc ores. Carcinogenic.',use:'Ni-Cd rechargeable batteries, yellow/orange pigments, nuclear control rods.'},
+  {n:49,sym:'In',name:'Indium',cat:'post-transition',mass:'114.82',p:5,g:13,col:13,row:5,desc:'Soft, silvery-white post-transition metal. Very low melting point. Makes a high-pitched cry when bent.',use:'ITO (touchscreen coatings), low-melting alloys, semiconductors, LCD screens.'},
+  {n:50,sym:'Sn',name:'Tin',cat:'post-transition',mass:'118.71',p:5,g:14,col:14,row:5,desc:'Soft, malleable silvery metal. One of the first metals smelted by humans (since ~3000 BCE). Two allotropes: white and grey tin.',use:'Solder, tin cans (food preservation), bronze alloys, pewter, anti-corrosion coating.'},
+  {n:51,sym:'Sb',name:'Antimony',cat:'metalloid',mass:'121.76',p:5,g:15,col:15,row:5,desc:'Brittle metalloid with a silvery lustre. Known since antiquity — used in ancient Egyptian cosmetics (kohl).',use:'Flame retardants, lead-acid batteries (hardening lead), alloys, pigments.'},
+  {n:52,sym:'Te',name:'Tellurium',cat:'metalloid',mass:'127.60',p:5,g:16,col:16,row:5,desc:'Brittle, mildly toxic silver-white metalloid. One of the rarest stable elements in Earth\'s crust.',use:'CdTe solar cells, thermoelectric devices, rubber vulcanization, rewritable DVDs.'},
+  {n:53,sym:'I',name:'Iodine',cat:'halogen',mass:'126.90',p:5,g:17,col:17,row:5,desc:'Dark grey-black solid that sublimes to a striking purple vapor. Essential for thyroid hormone production. Deficiency causes goiter.',use:'Antiseptics, thyroid medication, iodized salt, radiation emergency pills.'},
+  {n:54,sym:'Xe',name:'Xenon',cat:'noble',mass:'131.29',p:5,g:18,col:18,row:5,desc:'Heavy noble gas. Despite being "noble," forms stable compounds with fluorine. Produces brilliant white light in lamps.',use:'High-intensity arc lamps, ion propulsion in spacecraft, anesthesia, particle detectors.'},
+  // Period 6
+  {n:55,sym:'Cs',name:'Caesium',cat:'alkali',mass:'132.91',p:6,g:1,col:1,row:6,desc:'Soft, gold-coloured alkali metal with the lowest melting point of all stable elements (28.5°C). Extremely reactive.',use:'Atomic clocks (Cs-133 defines the SI second), photoelectric cells, drilling fluids.'},
+  {n:56,sym:'Ba',name:'Barium',cat:'alkaline',mass:'137.33',p:6,g:2,col:2,row:6,desc:'Soft silvery metal. Barium compounds produce brilliant green colors in fireworks. BaSO₄ is insoluble and non-toxic.',use:'Fireworks (green), drilling fluids, X-ray contrast agent (barium meal), paint.'},
+  {n:57,sym:'La',name:'Lanthanum',cat:'lanthanide',mass:'138.91',p:6,g:3,col:3,row:8,desc:'Soft, malleable, silvery-white rare earth metal. First of the lanthanide series. Ductile and easily cut with a knife.',use:'Hybrid car batteries (NiMH), camera lenses, hydrogen storage, petroleum refining catalysts.'},
+  {n:58,sym:'Ce',name:'Cerium',cat:'lanthanide',mass:'140.12',p:6,g:4,col:4,row:8,desc:'Most abundant rare earth element. Soft, silvery metal that tarnishes rapidly. Pyrophoric — emits sparks when struck.',use:'Catalytic converters, lighter flints (ferrocerium), glass polishing, UV filters.'},
+  {n:59,sym:'Pr',name:'Praseodymium',cat:'lanthanide',mass:'140.91',p:6,g:5,col:5,row:8,desc:'Soft, silvery, malleable rare earth metal. Name means "green twin" in Greek, referring to green salts.',use:'NdFeB magnets (alloying), aircraft engines (heat-resistant alloys), green glass pigment.'},
+  {n:60,sym:'Nd',name:'Neodymium',cat:'lanthanide',mass:'144.24',p:6,g:6,col:6,row:8,desc:'Bright, silvery rare earth metal. Essential for the strongest permanent magnets ever made (NdFeB).',use:'Powerful permanent magnets (motors, headphones, hard drives), lasers, glass coloring.'},
+  {n:61,sym:'Pm',name:'Promethium',cat:'lanthanide',mass:'(145)',p:6,g:7,col:7,row:8,desc:'Radioactive rare earth with no stable isotopes. Never found naturally on Earth in meaningful quantities.',use:'Nuclear batteries (pacemakers historically), luminous paint, research.'},
+  {n:62,sym:'Sm',name:'Samarium',cat:'lanthanide',mass:'150.36',p:6,g:8,col:8,row:8,desc:'Moderately hard silvery rare earth. SmCo magnets maintain strength at higher temperatures than NdFeB magnets.',use:'SmCo permanent magnets, cancer treatment (Sm-153), neutron capture in nuclear reactors.'},
+  {n:63,sym:'Eu',name:'Europium',cat:'lanthanide',mass:'151.96',p:6,g:9,col:9,row:8,desc:'Softest and most reactive rare earth metal. Produces bright red fluorescence. Key anti-counterfeiting element in Euro banknotes.',use:'Red phosphors in LED/TV screens, anti-counterfeiting in banknotes, nuclear research.'},
+  {n:64,sym:'Gd',name:'Gadolinium',cat:'lanthanide',mass:'157.25',p:6,g:10,col:10,row:8,desc:'Silvery-white rare earth with the highest neutron-capture cross-section of all stable elements. Ferromagnetic near room temperature.',use:'MRI contrast agents, nuclear reactor control rods, data storage, cancer neutron therapy.'},
+  {n:65,sym:'Tb',name:'Terbium',cat:'lanthanide',mass:'158.93',p:6,g:11,col:11,row:8,desc:'Soft, malleable silvery-white rare earth. Name from Ytterby, Sweden. Produces distinctive green luminescence.',use:'Green phosphors in fluorescent lamps and screens, magnetostrictive alloys (Terfenol-D).'},
+  {n:66,sym:'Dy',name:'Dysprosium',cat:'lanthanide',mass:'162.50',p:6,g:12,col:12,row:8,desc:'Bright, silvery rare earth with the highest magnetic moment of any element. Significant in high-performance magnets.',use:'NdFeB magnet additive (improves high-temperature performance), nuclear control rods.'},
+  {n:67,sym:'Ho',name:'Holmium',cat:'lanthanide',mass:'164.93',p:6,g:13,col:13,row:8,desc:'Soft, silvery-white rare earth. Has the highest magnetic moment of any naturally occurring element.',use:'High-strength magnets, magnetic flux concentrators, Ho:YAG lasers (kidney stones).'},
+  {n:68,sym:'Er',name:'Erbium',cat:'lanthanide',mass:'167.26',p:6,g:14,col:14,row:8,desc:'Soft, silvery rare earth that gives a characteristic pink color to glasses and glazes.',use:'Fiber optic amplifiers (Er-doped fiber), laser surgery (skin, dentistry), nuclear technology.'},
+  {n:69,sym:'Tm',name:'Thulium',cat:'lanthanide',mass:'168.93',p:6,g:15,col:15,row:8,desc:'Rarest and least abundant rare earth (excluding Pm). Soft, malleable metal with a bright silver lustre.',use:'Portable X-ray machines (Tm-170 source), lasers, research applications.'},
+  {n:70,sym:'Yb',name:'Ytterbium',cat:'lanthanide',mass:'173.05',p:6,g:16,col:16,row:8,desc:'Soft, malleable, ductile rare earth. Named after Ytterby, Sweden. Highly precise atomic clocks use ytterbium.',use:'Optical lattice atomic clocks, fiber optic amplifiers, stainless steel additive, research.'},
+  {n:71,sym:'Lu',name:'Lutetium',cat:'lanthanide',mass:'174.97',p:6,g:17,col:17,row:8,desc:'Hardest and densest rare earth element. Last member of the lanthanide series. Named after Lutetia (Latin for Paris).',use:'PET scan detectors (Lu₂SiO₅), cancer therapy (Lu-177), refining catalysts.'},
+  {n:72,sym:'Hf',name:'Hafnium',cat:'transition',mass:'178.49',p:6,g:4,col:4,row:6,desc:'Shiny, silvery, ductile metal chemically similar to zirconium. Excellent neutron absorber. High melting point (2233°C).',use:'Nuclear reactor control rods, computer chips (gate dielectric), high-temperature alloys.'},
+  {n:73,sym:'Ta',name:'Tantalum',cat:'transition',mass:'180.95',p:6,g:5,col:5,row:6,desc:'Hard, blue-grey metal with exceptional corrosion resistance. High melting point (3017°C). Biocompatible.',use:'Capacitors in electronics, surgical implants, corrosion-resistant equipment, superalloys.'},
+  {n:74,sym:'W',name:'Tungsten',cat:'transition',mass:'183.84',p:6,g:6,col:6,row:6,desc:'Highest melting point of all elements (3422°C) and highest boiling point. Dense, very hard metal. Symbol W from "Wolfram."',use:'Light bulb filaments, X-ray targets, cutting tools, military projectiles, counterweights.'},
+  {n:75,sym:'Re',name:'Rhenium',cat:'transition',mass:'186.21',p:6,g:7,col:7,row:6,desc:'Second highest melting point of all elements (3186°C). One of the rarest metals in Earth\'s crust.',use:'Superalloy jet engine turbine blades, catalysts for leaded-to-unleaded gasoline, thermocouples.'},
+  {n:76,sym:'Os',name:'Osmium',cat:'transition',mass:'190.23',p:6,g:8,col:8,row:6,desc:'Densest naturally occurring element (22.59 g/cm³). Extremely hard and brittle. OsO₄ is highly toxic.',use:'Hardening platinum and iridium alloys, fountain pen nibs, electrical contacts, catalysts.'},
+  {n:77,sym:'Ir',name:'Iridium',cat:'transition',mass:'192.22',p:6,g:9,col:9,row:6,desc:'Second densest element. Most corrosion-resistant metal known. The KPg extinction event was confirmed by an iridium layer in sediment.',use:'Spark plugs, crucibles, international kilogram prototype alloy, hard disk drives.'},
+  {n:78,sym:'Pt',name:'Platinum',cat:'transition',mass:'195.08',p:6,g:10,col:10,row:6,desc:'Dense, precious, highly unreactive silvery-white metal. Excellent catalyst that can function at very high temperatures.',use:'Catalytic converters, jewelry, cisplatin cancer drugs, lab equipment, fuel cells.'},
+  {n:79,sym:'Au',name:'Gold',cat:'transition',mass:'196.97',p:6,g:11,col:11,row:6,desc:'Noble metal resistant to almost all acids (dissolves only in aqua regia). Has been the basis of monetary systems for millennia.',use:'Jewelry, electronics (connectors/contacts), dentistry, monetary reserves, cancer treatment.'},
+  {n:80,sym:'Hg',name:'Mercury',cat:'transition',mass:'200.59',p:6,g:12,col:12,row:6,desc:'Only metal liquid at room temperature. Extremely toxic to the nervous system. Symbol Hg from Latin "Hydrargyrum" (liquid silver).',use:'Thermometers (historical), fluorescent lamps, gold extraction, barometers.'},
+  {n:81,sym:'Tl',name:'Thallium',cat:'post-transition',mass:'204.38',p:6,g:13,col:13,row:6,desc:'Soft, malleable, grey post-transition metal. Highly toxic — thallium sulfate was used as rat poison and by poisoners.',use:'Infrared detectors, specialist glass, superconductors, gamma ray detectors.'},
+  {n:82,sym:'Pb',name:'Lead',cat:'post-transition',mass:'207.2',p:6,g:14,col:14,row:6,desc:'Dense, soft, malleable metal. Highly toxic to the nervous system. Romans used it in pipes and vessels, causing widespread poisoning.',use:'Car batteries, radiation shielding, ammunition, soldering, weights.'},
+  {n:83,sym:'Bi',name:'Bismuth',cat:'post-transition',mass:'208.98',p:6,g:15,col:15,row:6,desc:'Brittle pinkish-white metal with a low melting point and striking rainbow surface crystals. Non-toxic for a heavy metal.',use:'Pink bismuth antacids (Pepto-Bismol), low-melting alloys (sprinkler systems), cosmetics.'},
+  {n:84,sym:'Po',name:'Polonium',cat:'post-transition',mass:'(209)',p:6,g:16,col:16,row:6,desc:'Highly radioactive element discovered by Marie Curie and named after her homeland, Poland. Intensely alpha-emitting.',use:'Anti-static devices, neutron initiator in early nuclear weapons, research (rarely).'},
+  {n:85,sym:'At',name:'Astatine',cat:'halogen',mass:'(210)',p:6,g:17,col:17,row:6,desc:'Radioactive halogen. Rarest naturally occurring element — less than 30g exists in Earth\'s crust at any time.',use:'Cancer radiotherapy (At-211 alpha emitter), research only.'},
+  {n:86,sym:'Rn',name:'Radon',cat:'noble',mass:'(222)',p:6,g:18,col:18,row:6,desc:'Radioactive noble gas formed from decay of radium. Can accumulate in basements causing lung cancer. Colourless and odourless.',use:'Cancer radiation therapy, geological research, earthquake prediction studies.'},
+  // Period 7
+  {n:87,sym:'Fr',name:'Francium',cat:'alkali',mass:'(223)',p:7,g:1,col:1,row:7,desc:'Most unstable naturally occurring element. Extremely radioactive with a half-life of only 22 minutes. Most electropositive element.',use:'Research only — too scarce and radioactive for any practical applications.'},
+  {n:88,sym:'Ra',name:'Radium',cat:'alkaline',mass:'(226)',p:7,g:2,col:2,row:7,desc:'Highly radioactive alkaline earth metal discovered by Marie Curie in 1898. Glows faint blue from radioluminescence.',use:'Cancer radiation therapy (historical), luminous paint (historical, now banned).'},
+  {n:89,sym:'Ac',name:'Actinium',cat:'actinide',mass:'(227)',p:7,g:3,col:3,row:9,desc:'Soft, silvery-white radioactive metal. First member of the actinide series. Glows blue in the dark due to radioactive decay.',use:'Neutron sources, Ac-225 for cancer targeted alpha therapy, research.'},
+  {n:90,sym:'Th',name:'Thorium',cat:'actinide',mass:'232.04',p:7,g:4,col:4,row:9,desc:'Radioactive silvery-white metal. Four times more abundant than uranium. Potentially a safer nuclear fuel source.',use:'Nuclear fuel (Th-U cycle), gas mantle lanterns (historical), high-temperature alloys.'},
+  {n:91,sym:'Pa',name:'Protactinium',cat:'actinide',mass:'231.04',p:7,g:5,col:5,row:9,desc:'Bright, silvery-grey, highly radioactive metal. Extremely rare and extremely toxic. Relatively little is known about its properties.',use:'Research only — no significant commercial applications due to rarity and radioactivity.'},
+  {n:92,sym:'U',name:'Uranium',cat:'actinide',mass:'238.03',p:7,g:6,col:6,row:9,desc:'Heaviest naturally occurring element. Mildly radioactive. U-235 undergoes fission chain reactions releasing enormous energy.',use:'Nuclear power plants (fuel), nuclear weapons, depleted uranium armor-piercing shells.'},
+  {n:93,sym:'Np',name:'Neptunium',cat:'actinide',mass:'(237)',p:7,g:7,col:7,row:9,desc:'First synthetic transuranium element. Found in trace amounts in uranium ores as a fission product.',use:'Neutron detectors, production of Pu-238 (spacecraft RTGs), research.'},
+  {n:94,sym:'Pu',name:'Plutonium',cat:'actinide',mass:'(244)',p:7,g:8,col:8,row:9,desc:'Highly radioactive silvery metal. Fissile Pu-239 is the key material in nuclear weapons. Produced in nuclear reactors.',use:'Nuclear weapons, RTGs (power spacecraft like Voyager), mixed oxide nuclear fuel.'},
+  {n:95,sym:'Am',name:'Americium',cat:'actinide',mass:'(243)',p:7,g:9,col:9,row:9,desc:'Silvery radioactive metal created in nuclear reactors. Named after the Americas. Emits alpha and gamma radiation.',use:'Smoke detectors (Am-241 ionisation source), medical diagnosis, research.'},
+  {n:96,sym:'Cm',name:'Curium',cat:'actinide',mass:'(247)',p:7,g:10,col:10,row:9,desc:'Hard, dense, silvery radioactive metal. Named after Pierre and Marie Curie. Produced by neutron bombardment of plutonium.',use:'Alpha radiation sources in space (RTGs), research.'},
+  {n:97,sym:'Bk',name:'Berkelium',cat:'actinide',mass:'(247)',p:7,g:11,col:11,row:9,desc:'Radioactive metal produced only in microgram amounts. Named after Berkeley, California where it was first synthesized (1949).',use:'Research and synthesis of heavier elements only.'},
+  {n:98,sym:'Cf',name:'Californium',cat:'actinide',mass:'(251)',p:7,g:12,col:12,row:9,desc:'Powerful neutron emitter — one microgram releases 170 million neutrons per minute. Named after California and UC Berkeley.',use:'Neutron moisture gauges, cancer treatment (Cf-252 source), metal detection, research.'},
+  {n:99,sym:'Es',name:'Einsteinium',cat:'actinide',mass:'(252)',p:7,g:13,col:13,row:9,desc:'Radioactive synthetic element discovered in the fallout of the first hydrogen bomb test (1952). Named after Albert Einstein.',use:'Research only — produced only in picogram quantities.'},
+  {n:100,sym:'Fm',name:'Fermium',cat:'actinide',mass:'(257)',p:7,g:14,col:14,row:9,desc:'Radioactive synthetic element. Named after Enrico Fermi, who built the first nuclear reactor. Produced in nanogram quantities.',use:'Research only — no practical applications due to extreme scarcity.'},
+  {n:101,sym:'Md',name:'Mendelevium',cat:'actinide',mass:'(258)',p:7,g:15,col:15,row:9,desc:'Radioactive synthetic element. Named after Dmitri Mendeleev, creator of the periodic table. Produced atom by atom.',use:'Research only.'},
+  {n:102,sym:'No',name:'Nobelium',cat:'actinide',mass:'(259)',p:7,g:16,col:16,row:9,desc:'Radioactive synthetic element. Named after Alfred Nobel. Extremely short half-life (58 min for No-259).',use:'Research only — produced only in sub-microgram quantities.'},
+  {n:103,sym:'Lr',name:'Lawrencium',cat:'actinide',mass:'(266)',p:7,g:17,col:17,row:9,desc:'Last actinide element. Named after Ernest Lawrence, inventor of the cyclotron. Produced in extremely small amounts.',use:'Research only.'},
+  // Period 7 transition metals (d-block)
+  {n:104,sym:'Rf',name:'Rutherfordium',cat:'transition',mass:'(267)',p:7,g:4,col:4,row:7,desc:'First transactinide element. Named after Ernest Rutherford. Has a very short half-life of about 1.3 hours.',use:'Research only — produced a few atoms at a time.'},
+  {n:105,sym:'Db',name:'Dubnium',cat:'transition',mass:'(268)',p:7,g:5,col:5,row:7,desc:'Synthetic radioactive element with a half-life of about 28 hours. Named after Dubna, Russia (JINR research institute).',use:'Research only.'},
+  {n:106,sym:'Sg',name:'Seaborgium',cat:'transition',mass:'(269)',p:7,g:6,col:6,row:7,desc:'Synthetic radioactive element. Named after Glenn Seaborg, who synthesized many transuranium elements. Half-life ~14 min.',use:'Research only.'},
+  {n:107,sym:'Bh',name:'Bohrium',cat:'transition',mass:'(270)',p:7,g:7,col:7,row:7,desc:'Synthetic radioactive element. Named after physicist Niels Bohr. Very short half-life (seconds to minutes).',use:'Research only.'},
+  {n:108,sym:'Hs',name:'Hassium',cat:'transition',mass:'(277)',p:7,g:8,col:8,row:7,desc:'Synthetic radioactive element. Named after Hesse (Hassia), German state where it was first synthesized.',use:'Research only.'},
+  {n:109,sym:'Mt',name:'Meitnerium',cat:'unknown',mass:'(278)',p:7,g:9,col:9,row:7,desc:'Synthetic radioactive element. Named after physicist Lise Meitner, who co-discovered nuclear fission.',use:'Research only.'},
+  {n:110,sym:'Ds',name:'Darmstadtium',cat:'unknown',mass:'(281)',p:7,g:10,col:10,row:7,desc:'Synthetic radioactive element. Named after Darmstadt, Germany where GSI Helmholtz Centre is located.',use:'Research only.'},
+  {n:111,sym:'Rg',name:'Roentgenium',cat:'unknown',mass:'(282)',p:7,g:11,col:11,row:7,desc:'Synthetic radioactive element. Named after Wilhelm Röntgen, discoverer of X-rays.',use:'Research only.'},
+  {n:112,sym:'Cn',name:'Copernicium',cat:'unknown',mass:'(285)',p:7,g:12,col:12,row:7,desc:'Synthetic element. Named after Nicolaus Copernicus. May be a liquid or gas at room temperature due to relativistic effects.',use:'Research only.'},
+  {n:113,sym:'Nh',name:'Nihonium',cat:'unknown',mass:'(286)',p:7,g:13,col:13,row:7,desc:'First element discovered in Asia (Japan, 2004). Named after Japan ("Nihon" in Japanese). Extremely short half-life.',use:'Research only.'},
+  {n:114,sym:'Fl',name:'Flerovium',cat:'unknown',mass:'(289)',p:7,g:14,col:14,row:7,desc:'Synthetic element. Named after Flerov Laboratory of Nuclear Reactions in Dubna, Russia. May behave like a noble gas due to relativistic effects.',use:'Research only.'},
+  {n:115,sym:'Mc',name:'Moscovium',cat:'unknown',mass:'(290)',p:7,g:15,col:15,row:7,desc:'Synthetic radioactive element. Named after Moscow Oblast, Russia. Half-life of ~220 ms.',use:'Research only.'},
+  {n:116,sym:'Lv',name:'Livermorium',cat:'unknown',mass:'(293)',p:7,g:16,col:16,row:7,desc:'Synthetic element. Named after Lawrence Livermore National Laboratory, California.',use:'Research only.'},
+  {n:117,sym:'Ts',name:'Tennessine',cat:'unknown',mass:'(294)',p:7,g:17,col:17,row:7,desc:'Second heaviest element ever synthesized. Named after Tennessee (Oak Ridge, Vanderbilt, and UTK). Halogen group.',use:'Research only.'},
+  {n:118,sym:'Og',name:'Oganesson',cat:'unknown',mass:'(294)',p:7,g:18,col:18,row:7,desc:'Heaviest element ever synthesized. Named after physicist Yuri Oganessian. May not be a noble gas despite being in group 18.',use:'Research only — only a handful of atoms have ever been produced.'},
+];
+
+const CAT_COLORS = {
+  alkali:'#ff7849', alkaline:'#ffa94d', transition:'#74b4fb',
+  'post-transition':'#5ae68b', metalloid:'#b49afb', nonmetal:'#00e5c0',
+  halogen:'#f584c0', noble:'#c994fd', lanthanide:'#44d9a4',
+  actinide:'#fc9e52', unknown:'#888899'
+};
+
+const CAT_LABELS = {
+  alkali:'Alkali Metals', alkaline:'Alkaline Earth', transition:'Transition Metals',
+  'post-transition':'Post-transition', metalloid:'Metalloids', nonmetal:'Nonmetals',
+  halogen:'Halogens', noble:'Noble Gases', lanthanide:'Lanthanides', actinide:'Actinides',
+  unknown:'Unknown'
+};
+
+const QUESTIONS = [
+  {q:'What is the chemical symbol for Gold?',hint:'Think of the Latin name "Aurum"',opts:['Au','Go','Gd','Gl'],ans:0,exp:'Gold\'s symbol Au comes from its Latin name "Aurum". It is element #79, a noble metal prized for millennia.'},
+  {q:'How many protons does Carbon have?',hint:'Carbon is element #6 on the periodic table',opts:['4','6','8','12'],ans:1,exp:'Carbon has 6 protons (its atomic number). Its electron configuration is 2,4 — making it form 4 bonds.'},
+  {q:'What type of bond forms when Na transfers an electron to Cl?',hint:'One atom gives an electron, the other receives it',opts:['Covalent','Ionic','Metallic','Hydrogen'],ans:1,exp:'Ionic bonds form when electrons are transferred between atoms, creating oppositely charged ions that attract.'},
+  {q:'What gas makes up about 78% of Earth\'s atmosphere?',hint:'It\'s essential for proteins and fertilizers',opts:['Oxygen','Carbon Dioxide','Nitrogen','Argon'],ans:2,exp:'Nitrogen (N₂) makes up ~78% of air. It\'s very unreactive due to its strong N≡N triple bond.'},
+  {q:'Which element is at the center of the chlorophyll molecule?',hint:'It\'s also essential for human bones and muscles',opts:['Iron','Zinc','Magnesium','Calcium'],ans:2,exp:'Magnesium is the central metal in chlorophyll, allowing plants to capture sunlight for photosynthesis.'},
+  {q:'What is the pH of a perfectly neutral solution at 25°C?',hint:'The pH scale runs from 0 (acidic) to 14 (basic)',opts:['0','5','7','14'],ans:2,exp:'A neutral solution has pH 7, where [H⁺] = [OH⁻] = 10⁻⁷ mol/L. Below 7 = acidic, above 7 = basic.'},
+  {q:'Which subatomic particle determines the identity of an element?',hint:'It\'s positively charged and found in the nucleus',opts:['Neutron','Electron','Proton','Quark'],ans:2,exp:'The proton count (atomic number) defines which element an atom is. Change protons and you change the element.'},
+  {q:'What is the chemical formula for water?',hint:'Two atoms of the lightest element bonded to one oxygen',opts:['HO','H₂O','H₃O','H₂O₂'],ans:1,exp:'Water is H₂O — two hydrogen atoms bonded to oxygen at a 104.5° angle, giving it remarkable polarity.'},
+  {q:'Which element has the highest melting point of all?',hint:'It\'s used in traditional light bulb filaments',opts:['Iron','Titanium','Tungsten','Platinum'],ans:2,exp:'Tungsten (W) melts at 3422°C — the highest of any element. This is why it\'s used in bulb filaments.'},
+  {q:'What is the only liquid metal at room temperature?',hint:'It was used in old thermometers and is highly toxic',opts:['Gallium','Mercury','Lead','Bismuth'],ans:1,exp:'Mercury (Hg) is liquid at room temperature. Gallium melts just above room temperature but not at it.'},
+];
+
+const EXPERIMENTS = [
+  {id:1,title:'Acid-Base Neutralization',icon:'🧪',iconColor:'var(--teal-dim)',iconBorder:'rgba(0,229,192,.2)',diff:'Easy',diffClass:'diff-easy',
+   desc:'Mix an acid and base to observe neutralization. Watch the pH change in real time and identify color indicators.',
+   tags:['pH','Acids','Bases','Indicators','Neutralization'],
+   renderSim: function(id) {
+     return `<div>
+       <div style="display:flex;justify-content:center;align-items:flex-end;gap:2.5rem;margin-bottom:1.5rem">
+         <div style="text-align:center">
+           <div style="font-size:.7rem;color:var(--coral);font-family:'JetBrains Mono';margin-bottom:.5rem">HCl (acid)</div>
+           <div style="width:56px;height:80px;border:2px solid var(--coral);border-radius:6px 6px 0 0;background:var(--coral-dim);display:flex;align-items:center;justify-content:center;font-size:1.4rem">🧪</div>
+         </div>
+         <div style="text-align:center">
+           <div style="font-family:'Syne',sans-serif;font-size:2.8rem;font-weight:800" id="ph-val-${id}">2.0</div>
+           <div style="font-size:.7rem;color:var(--text3);font-family:'JetBrains Mono'">pH value</div>
+         </div>
+         <div style="text-align:center">
+           <div style="font-size:.7rem;color:var(--blue);font-family:'JetBrains Mono';margin-bottom:.5rem">NaOH (base)</div>
+           <div style="width:56px;height:80px;border:2px solid var(--blue);border-radius:6px 6px 0 0;background:var(--blue-dim);display:flex;align-items:center;justify-content:center;font-size:1.4rem">🧫</div>
+         </div>
+       </div>
+       <div style="height:18px;border-radius:4px;background:linear-gradient(90deg,#e53e3e,#dd6b20,#d69e2e,#38a169,#2b6cb0,#553c9a);position:relative;margin-bottom:.4rem">
+         <div id="ph-ptr-${id}" style="position:absolute;top:0;bottom:0;width:4px;background:white;border-radius:2px;transition:left .3s;left:13%"></div>
+       </div>
+       <div style="display:flex;justify-content:space-between;font-size:.65rem;color:var(--text3);font-family:'JetBrains Mono';margin-bottom:1.25rem"><span>0 (acidic)</span><span>7 (neutral)</span><span>14 (basic)</span></div>
+       <div class="sim-label">NaOH added (mL)</div>
+       <input type="range" min="0" max="20" value="0" oninput="(function(v){
+         var ph=parseFloat((14-v*0.7).toFixed(1));if(ph<0)ph=0;if(ph>14)ph=14;
+         var d=document.getElementById('ph-val-${id}');
+         var p=document.getElementById('ph-ptr-${id}');
+         if(d){d.textContent=ph.toFixed(1);d.style.color=ph<3?'var(--coral)':ph<6?'var(--amber)':ph<8?'var(--green)':'var(--blue)';}
+         if(p)p.style.left=(ph/14*96)+'%';
+       })(this.value)">
+     </div>`;
+   }
+  },
+  {id:2,title:'Combustion Reaction',icon:'🔥',iconColor:'var(--amber-dim)',iconBorder:'rgba(251,191,36,.2)',diff:'Medium',diffClass:'diff-medium',
+   desc:'Observe methane combustion. Explore how fuel and oxygen combine, releasing energy and producing CO₂ and water vapor.',
+   tags:['Combustion','Enthalpy','CO₂','Hydrocarbons','Energy'],
+   renderSim: function(id) {
+     return `<div>
+       <div style="display:flex;justify-content:center;align-items:center;gap:2.5rem;margin-bottom:1.5rem">
+         <div style="text-align:center">
+           <div id="flame-${id}" style="font-size:3rem;animation:flkr .45s infinite alternate">🔥</div>
+           <div style="font-size:.7rem;color:var(--text3);font-family:'JetBrains Mono';margin-top:.25rem">combustion</div>
+         </div>
+         <div>
+           <div style="font-size:.7rem;color:var(--text3);font-family:'JetBrains Mono';margin-bottom:.25rem">Energy released</div>
+           <div id="en-val-${id}" style="font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;color:var(--amber)">890 kJ/mol</div>
+           <div style="font-size:.72rem;color:var(--text3);margin-top:.25rem">per mole of CH₄</div>
+         </div>
+       </div>
+       <div style="background:var(--bg);border-radius:8px;padding:.85rem;font-family:'JetBrains Mono';font-size:.85rem;color:var(--teal);text-align:center;margin-bottom:1.25rem">
+         CH₄ + 2O₂ → CO₂ + 2H₂O + <span id="heat-kj-${id}">178</span> kJ
+       </div>
+       <div class="sim-label">Fuel amount (g)</div>
+       <input type="range" min="1" max="10" value="2" oninput="(function(v){
+         var e=Math.round(v*890/5);
+         var h=Math.round(v*890/5/5);
+         var ev=document.getElementById('en-val-${id}');
+         var hk=document.getElementById('heat-kj-${id}');
+         if(ev)ev.textContent=e+' kJ/mol';
+         if(hk)hk.textContent=h;
+       })(this.value)">
+       <style>@keyframes flkr{from{transform:scale(1) rotate(-4deg)}to{transform:scale(1.2) rotate(4deg)}}</style>
+     </div>`;
+   }
+  },
+  {id:3,title:'Electrolysis of Water',icon:'⚡',iconColor:'var(--purple-dim)',iconBorder:'rgba(167,139,250,.2)',diff:'Medium',diffClass:'diff-medium',
+   desc:'Pass electric current through water. Watch hydrogen and oxygen gas collect at separate electrodes — splitting H₂O.',
+   tags:['Electrolysis','H₂ gas','O₂ gas','Redox','Electrochemistry'],
+   renderSim: function(id) {
+     return `<div>
+       <div style="display:flex;justify-content:center;align-items:flex-end;gap:2rem;margin-bottom:1.5rem">
+         <div style="text-align:center">
+           <div style="font-size:.7rem;color:var(--purple);font-family:'JetBrains Mono';margin-bottom:.4rem">cathode (–)</div>
+           <div style="width:54px;height:72px;border:2px solid var(--purple);border-radius:6px;background:var(--purple-dim);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:.35rem">
+             <div id="h2-bubs-${id}" style="font-size:.65rem;color:var(--purple);font-family:'JetBrains Mono'">H₂</div>
+           </div>
+           <div id="h2-ml-${id}" style="font-size:.85rem;font-weight:500;margin-top:.3rem;color:var(--purple)">0 mL</div>
+         </div>
+         <div style="text-align:center;padding-bottom:1rem">
+           <div style="font-size:2.2rem">💧</div>
+           <div style="font-size:.7rem;color:var(--text3);font-family:'JetBrains Mono'">H₂O</div>
+         </div>
+         <div style="text-align:center">
+           <div style="font-size:.7rem;color:var(--teal);font-family:'JetBrains Mono';margin-bottom:.4rem">anode (+)</div>
+           <div style="width:54px;height:72px;border:2px solid var(--teal);border-radius:6px;background:var(--teal-dim);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:.35rem">
+             <div style="font-size:.65rem;color:var(--teal);font-family:'JetBrains Mono'">O₂</div>
+           </div>
+           <div id="o2-ml-${id}" style="font-size:.85rem;font-weight:500;margin-top:.3rem;color:var(--teal)">0 mL</div>
+         </div>
+       </div>
+       <div style="background:var(--bg);border-radius:8px;padding:.85rem;font-family:'JetBrains Mono';font-size:.85rem;color:var(--blue);text-align:center;margin-bottom:1.25rem">2H₂O(l) → 2H₂(g) + O₂(g) [ratio 2:1]</div>
+       <div class="sim-label">Current (A)</div>
+       <input type="range" min="0" max="10" value="0" oninput="(function(v){
+         var h=Math.round(v*2.4);var o=Math.round(v*1.2);
+         var hm=document.getElementById('h2-ml-${id}');
+         var om=document.getElementById('o2-ml-${id}');
+         if(hm)hm.textContent=h+' mL';
+         if(om)om.textContent=o+' mL';
+       })(this.value)">
+     </div>`;
+   }
+  },
+  {id:4,title:'Crystal Growth Simulation',icon:'💎',iconColor:'var(--coral-dim)',iconBorder:'rgba(255,107,107,.2)',diff:'Hard',diffClass:'diff-hard',
+   desc:'Explore how temperature and saturation affect crystallization. Watch salt crystals nucleate and grow as conditions change.',
+   tags:['Crystallization','Solubility','Supersaturation','Nucleation'],
+   renderSim: function(id) {
+     return `<div>
+       <div style="text-align:center;margin-bottom:1.25rem">
+         <div id="cryst-icon-${id}" style="font-size:3rem;transition:all .4s">🌊</div>
+         <div id="cryst-state-${id}" style="font-size:.82rem;color:var(--text2);font-family:'JetBrains Mono';margin-top:.4rem">No crystallization</div>
+       </div>
+       <div style="margin-bottom:1rem">
+         <div class="sim-label">Temperature (°C): <span id="temp-lbl-${id}">25</span></div>
+         <input type="range" min="0" max="100" value="25" oninput="(function(t,id){
+           document.getElementById('temp-lbl-'+id).textContent=Math.round(t);
+           var c=parseInt(document.querySelector('[data-conc-id=&quot;'+id+'&quot;]').value);
+           var icon=document.getElementById('cryst-icon-'+id);
+           var state=document.getElementById('cryst-state-'+id);
+           if(!icon)return;
+           if(t<20&&c>70){icon.textContent='💎💎💎';state.textContent='Rapid crystallization!';}
+           else if(t<40&&c>55){icon.textContent='💎💎';state.textContent='Crystals forming...';}
+           else if(t<55&&c>65){icon.textContent='💎';state.textContent='Slow nucleation';}
+           else{icon.textContent='🌊';state.textContent='Remains in solution';}
+         })(this.value,'${id}')">
+       </div>
+       <div>
+         <div class="sim-label">Concentration (%): <span id="conc-lbl-${id}">50</span></div>
+         <input type="range" min="10" max="100" value="50" data-conc-id="${id}" oninput="(function(c,id){
+           document.getElementById('conc-lbl-'+id).textContent=Math.round(c);
+           var t=parseInt(document.querySelector('[data-temp-nope]')||{value:25});
+           var icon=document.getElementById('cryst-icon-'+id);
+           var state=document.getElementById('cryst-state-'+id);
+           var tRange=document.querySelectorAll('input[type=range]');
+           var tv=25;
+           if(!icon)return;
+           if(c>70){icon.textContent='💎💎💎';state.textContent='Highly supersaturated — rapid crystals!';}
+           else if(c>55){icon.textContent='💎';state.textContent='Crystallization likely...';}
+           else{icon.textContent='🌊';state.textContent='Unsaturated — no crystals';}
+         })(this.value,'${id}')">
+       </div>
+     </div>`;
+   }
+  },
+];
+
+const BADGES = [
+  {icon:'⚛️',name:'First Element',desc:'Clicked your first element',earned:true},
+  {icon:'🧪',name:'Lab Starter',desc:'Completed first experiment',earned:true},
+  {icon:'🏆',name:'Quiz Ace',desc:'Scored 100% on a quiz',earned:false},
+  {icon:'🔬',name:'Micro Explorer',desc:'Explored 10+ elements',earned:true},
+  {icon:'🌡️',name:'Thermochemist',desc:'Completed 5 experiments',earned:false},
+  {icon:'💡',name:'Bright Spark',desc:'7-day learning streak',earned:true},
+  {icon:'🧬',name:'Bonding Pro',desc:'Mastered chemical bonding',earned:false},
+  {icon:'🎓',name:'ChemLingo Master',desc:'Complete all modules',earned:false},
+];
+
+const TOPICS = [
+  {label:'Atomic Structure',pct:72},
+  {label:'Periodic Table',pct:58},
+  {label:'Chemical Bonding',pct:45},
+  {label:'Acid-Base Chemistry',pct:80},
+  {label:'Thermochemistry',pct:35},
+  {label:'Organic Chemistry',pct:20},
+];
+
+// ===================== STATE =====================
+let qIdx = 0, qScore = 0, qAnswered = false, qDone = false;
+
+// ===================== NAVIGATION =====================
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active-nav'));
+  document.getElementById('page-' + name).classList.add('active');
+  window.scrollTo(0, 0);
+  if (name === 'periodic') buildPTable();
+  if (name === 'experiments') buildExperiments();
+  if (name === 'quiz') { qIdx = 0; qScore = 0; qAnswered = false; qDone = false; renderQuiz(); }
+  if (name === 'progress') buildProgress();
+}
+
+// ===================== PERIODIC TABLE =====================
+function buildPTable() {
+  const table = document.getElementById('periodic-table');
+  if (table.dataset.built) return;
+  table.dataset.built = '1';
+
+  // Build legend
+  const legend = document.getElementById('ptable-legend');
+  const cats = ['alkali','alkaline','transition','post-transition','metalloid','nonmetal','halogen','noble','lanthanide','actinide','unknown'];
+  cats.forEach(cat => {
+    const item = document.createElement('div');
+    item.className = 'legend-item';
+    item.innerHTML = `<div class="legend-dot" style="background:${CAT_COLORS[cat]}"></div>${CAT_LABELS[cat]||cat}`;
+    legend.appendChild(item);
+  });
+
+  // Build element map (row, col) -> element
+  const map = {};
+  ELEMENTS.forEach(e => { if(e.col && e.row) map[e.row+'-'+e.col] = e; });
+
+  function makeCell(el) {
+    const cell = document.createElement('div');
+    if (el) {
+      cell.className = 'element-cell cat-'+el.cat;
+      cell.innerHTML = '<span class="el-num">'+el.n+'</span><span class="el-sym">'+el.sym+'</span><span class="el-name">'+el.name+'</span>';
+      cell.title = el.name;
+      cell.onclick = () => openElement(el);
+    } else {
+      cell.className = 'element-cell el-gap';
+      cell.style.pointerEvents = 'none';
+    }
+    return cell;
+  }
+
+  // Rows 1-7: main table (18 columns)
+  for (let row = 1; row <= 7; row++) {
+    for (let col = 1; col <= 18; col++) {
+      table.appendChild(makeCell(map[row+'-'+col]));
+    }
+  }
+
+  // Spacer between main table and f-block
+  const spacer = document.createElement('div');
+  spacer.style.cssText = 'grid-column:1/-1;height:10px';
+  table.appendChild(spacer);
+
+  // Lanthanides label + row (row 8, La=57 to Lu=71 at cols 3-17)
+  const laLabel = document.createElement('div');
+  laLabel.style.cssText = 'grid-column:1/3;display:flex;align-items:center;justify-content:flex-end;padding-right:4px;font-size:.6rem;color:var(--text3);font-family:"JetBrains Mono"';
+  laLabel.textContent = '57-71';
+  table.appendChild(laLabel);
+  for (let col = 3; col <= 17; col++) {
+    table.appendChild(makeCell(map['8-'+col]));
+  }
+  table.appendChild(makeCell(null));
+
+  // Actinides label + row (row 9, Ac=89 to Lr=103 at cols 3-17)
+  const acLabel = document.createElement('div');
+  acLabel.style.cssText = 'grid-column:1/3;display:flex;align-items:center;justify-content:flex-end;padding-right:4px;font-size:.6rem;color:var(--text3);font-family:"JetBrains Mono"';
+  acLabel.textContent = '89-103';
+  table.appendChild(acLabel);
+  for (let col = 3; col <= 17; col++) {
+    table.appendChild(makeCell(map['9-'+col]));
+  }
+  table.appendChild(makeCell(null));
+}
+
+function openElement(el) {
+  const color = CAT_COLORS[el.cat] || '#888';
+  document.getElementById('m-sym').textContent = el.sym;
+  document.getElementById('m-sym').style.color = color;
+  document.getElementById('m-num').textContent = 'Atomic Number #' + el.n;
+  document.getElementById('m-name').textContent = el.name;
+  const catBadge = document.getElementById('m-cat');
+  catBadge.textContent = (CAT_LABELS[el.cat] || el.cat).toUpperCase();
+  catBadge.style.background = color + '18';
+  catBadge.style.color = color;
+  catBadge.style.border = '1px solid ' + color + '35';
+  document.getElementById('m-mass').textContent = el.mass + ' u';
+  document.getElementById('m-electrons').textContent = el.n;
+  document.getElementById('m-period').textContent = el.p || '—';
+  document.getElementById('m-group').textContent = el.g || '—';
+  document.getElementById('m-desc').textContent = el.desc;
+  document.getElementById('m-use').textContent = '💡 ' + (el.use || '');
+  document.getElementById('el-modal').classList.add('open');
+}
+function closeElModal() { document.getElementById('el-modal').classList.remove('open'); }
+
+// ===================== EXPERIMENTS =====================
+function buildExperiments() {
+  const grid = document.getElementById('exp-grid');
+  if (grid.dataset.built) return;
+  grid.dataset.built = '1';
+  EXPERIMENTS.forEach(exp => {
+    const card = document.createElement('div');
+    card.className = 'exp-card';
+    card.innerHTML = `
+      <div class="exp-header">
+        <div class="exp-icon" style="background:${exp.iconColor};border:1px solid ${exp.iconBorder}">${exp.icon}</div>
+        <div><div class="exp-title">${exp.title}</div><span class="exp-diff ${exp.diffClass}">${exp.diff}</span></div>
+      </div>
+      <p class="exp-desc">${exp.desc}</p>
+      <div class="exp-tags-row">${exp.tags.map(t=>`<span class="exp-tag">${t}</span>`).join('')}</div>`;
+    card.onclick = () => openExp(exp);
+    grid.appendChild(card);
+  });
+}
+
+function openExp(exp) {
+  const uid = 'sim' + exp.id;
+  document.getElementById('exp-modal-inner').innerHTML = `
+    <button class="modal-close" onclick="closeExpModal()">✕</button>
+    <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.25rem">
+      <div class="exp-icon" style="background:${exp.iconColor};border:1px solid ${exp.iconBorder};font-size:1.5rem">${exp.icon}</div>
+      <div><div style="font-size:1.15rem;font-weight:600">${exp.title}</div><span class="exp-diff ${exp.diffClass}">${exp.diff}</span></div>
+    </div>
+    <p style="color:var(--text2);font-size:.875rem;line-height:1.65;margin-bottom:1rem">${exp.desc}</p>
+    <div class="sim-area">${exp.renderSim(uid)}</div>
+    <div class="obs-box"><strong>What's happening:</strong> Adjust the sliders to see how variables affect the chemical process in real time. Observe changes in products, energy, and state.</div>`;
+  document.getElementById('exp-modal').classList.add('open');
+}
+function closeExpModal() { document.getElementById('exp-modal').classList.remove('open'); }
+
+// ===================== QUIZ =====================
+function renderQuiz() {
+  const root = document.getElementById('quiz-root');
+  if (qDone) {
+    const pct = Math.round((qScore / QUESTIONS.length) * 100);
+    const grade = pct >= 90 ? '🏆 Excellent!' : pct >= 70 ? '👍 Great Work!' : pct >= 50 ? '📚 Keep Practicing' : '💡 Study More!';
+    const gradeColor = pct >= 70 ? 'var(--teal)' : pct >= 50 ? 'var(--amber)' : 'var(--coral)';
+    root.innerHTML = `<div class="result-card">
+      <div class="result-pct">${pct}%</div>
+      <div class="result-label">${qScore} of ${QUESTIONS.length} correct</div>
+      <div class="result-grade" style="color:${gradeColor}">${grade}</div>
+      <div class="result-btns">
+        <button class="btn-primary" onclick="qIdx=0;qScore=0;qAnswered=false;qDone=false;renderQuiz()">Try Again</button>
+        <button class="btn-ghost" onclick="showPage('experiments')">Try Experiments</button>
+        <button class="btn-ghost" onclick="showPage('progress')">View Progress</button>
+      </div>
+    </div>`;
+    return;
+  }
+  const q = QUESTIONS[qIdx];
+  const pct = (qIdx / QUESTIONS.length) * 100;
+  root.innerHTML = `
+    <div class="quiz-header">
+      <div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div>
+      <span class="q-count">${qIdx+1} / ${QUESTIONS.length}</span>
+      <span class="score-pill">Score: ${qScore}</span>
+    </div>
+    <div class="quiz-card">
+      <div class="q-tag">// QUESTION ${qIdx+1}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="q-hint">Hint: ${q.hint}</div>
+      <div class="options">
+        ${q.opts.map((opt,i)=>`<button class="opt" id="opt${i}" onclick="pickAnswer(${i})">${['A','B','C','D'][i] ? `<span class="opt-letter">${['A','B','C','D'][i]}</span>` : ''}${opt}</button>`).join('')}
+      </div>
+      <div id="quiz-fb"></div>
+    </div>
+    <div class="quiz-nav"><button class="btn-next" id="btn-next" style="display:none" onclick="nextQ()">Next →</button></div>`;
+}
+
+function pickAnswer(idx) {
+  if (qAnswered) return;
+  qAnswered = true;
+  const q = QUESTIONS[qIdx];
+  document.querySelectorAll('.opt').forEach(o => o.classList.add('disabled'));
+  if (idx === q.ans) {
+    document.getElementById('opt'+idx).classList.add('correct');
+    qScore++;
+    document.getElementById('quiz-fb').innerHTML = `<div class="feedback fb-correct">✓ Correct! ${q.exp}</div>`;
+  } else {
+    document.getElementById('opt'+idx).classList.add('wrong');
+    document.getElementById('opt'+q.ans).classList.add('show-correct');
+    document.getElementById('quiz-fb').innerHTML = `<div class="feedback fb-wrong">✗ Not quite. ${q.exp}</div>`;
+  }
+  document.getElementById('btn-next').style.display = 'inline-block';
+}
+
+function nextQ() {
+  qIdx++;
+  qAnswered = false;
+  if (qIdx >= QUESTIONS.length) qDone = true;
+  renderQuiz();
+}
+
+// ===================== PROGRESS =====================
+function buildProgress() {
+  // Badges
+  const bg = document.getElementById('badges-grid');
+  bg.innerHTML = BADGES.map(b => `
+    <div class="badge-item ${b.earned ? 'earned' : ''}">
+      <span class="badge-icon">${b.icon}</span>
+      <div><div class="badge-name">${b.name}</div><div class="badge-desc">${b.desc}</div></div>
+    </div>`).join('');
+  // Topics
+  const tb = document.getElementById('topic-bars');
+  tb.innerHTML = TOPICS.map(t => `
+    <div class="topic-row">
+      <span class="topic-name">${t.label}</span>
+      <div class="topic-bar-bg"><div class="topic-bar-fill" style="width:0%" data-pct="${t.pct}"></div></div>
+      <span class="topic-pct">${t.pct}%</span>
+    </div>`).join('');
+  setTimeout(() => {
+    document.querySelectorAll('.topic-bar-fill').forEach(b => { b.style.width = b.dataset.pct + '%'; });
+  }, 120);
+}
+
+// Init
+buildPTable();
+buildProgress();
+</script>
+</body>
+</html>
